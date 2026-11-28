@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: auth
+  profiles:
+    default: local
+
+server:
+  port: ${SERVER_PORT:8085}
+
+app:
+  jwt:
+    issuer: ${JWT_ISSUER:icompras-auth}
+    secret: ${JWT_SECRET:change-this-secret-at-least-32-chars}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+    refresh-expiration-seconds: ${JWT_REFRESH_EXPIRATION_SECONDS:604800}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
